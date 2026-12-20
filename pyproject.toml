@@ -1,0 +1,38 @@
+[project]
+name = "amazon-review-sentiment"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "awswrangler>=3.18.0",
+    "bitarray>=3.13.0",
+    "boto3>=1.45.5",
+    "datasketch>=2.0.0",
+    "joblib>=1.6.0",
+    "jupyterlab>=4.6.7",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.10.9",
+    "mlflow>=3.18.2",
+    "mmh3>=5.3.2",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "pyarrow>=25.0.1",
+    "pyyaml>=6.0.5",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.15.3",
+    "seaborn>=0.13.2",
+    "xxhash>=4.1.0",
+]
+
+[project.optional-dependencies]
+deep-learning = [
+    "accelerate>=1.15.0",
+    "datasets>=5.2.0",
+    "torch>=2.14.1",
+    "transformers>=5.20.2",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "pytest>=9.2.0",
+]
