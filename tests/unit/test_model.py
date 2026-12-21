@@ -1,9 +1,5 @@
 import numpy as np
-
-from sklearn.feature_extraction.text import (
-    TfidfVectorizer
-)
-
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
@@ -21,17 +17,16 @@ def test_model_probabilities():
 
     y = [0, 0, 1, 1, 2, 2]
 
-    model = Pipeline([
-        ("tfidf", TfidfVectorizer()),
-        ("classifier", LogisticRegression()),
-    ])
+    model = Pipeline(
+        [
+            ("tfidf", TfidfVectorizer()),
+            ("classifier", LogisticRegression()),
+        ]
+    )
 
     model.fit(X, y)
 
-    probabilities = model.predict_proba([
-        "great quality",
-        "terrible product"
-    ])
+    probabilities = model.predict_proba(["great quality", "terrible product"])
 
     assert probabilities.shape == (2, 3)
 
@@ -39,7 +34,4 @@ def test_model_probabilities():
 
     assert np.all(probabilities <= 1)
 
-    np.testing.assert_allclose(
-        probabilities.sum(axis=1),
-        np.ones(2)
-    )
+    np.testing.assert_allclose(probabilities.sum(axis=1), np.ones(2))

@@ -2,9 +2,7 @@ from pathlib import Path
 
 import duckdb
 
-Path("data/samples").mkdir(
-    parents=True, exist_ok=True
-)
+Path("data/samples").mkdir(parents=True, exist_ok=True)
 
 con = duckdb.connect()
 

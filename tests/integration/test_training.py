@@ -1,10 +1,6 @@
 import joblib
 import numpy as np
-
-from sklearn.feature_extraction.text import (
-    TfidfVectorizer
-)
-
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
@@ -22,17 +18,16 @@ def test_training_and_serialization(tmp_path):
 
     y = [0, 0, 1, 1, 2, 2]
 
-    pipeline = Pipeline([
-        ("tfidf", TfidfVectorizer()),
-        ("classifier", LogisticRegression()),
-    ])
+    pipeline = Pipeline(
+        [
+            ("tfidf", TfidfVectorizer()),
+            ("classifier", LogisticRegression()),
+        ]
+    )
 
     pipeline.fit(X, y)
 
-    examples = [
-        "excellent product",
-        "terrible product"
-    ]
+    examples = ["excellent product", "terrible product"]
 
     original = pipeline.predict_proba(examples)
 
@@ -44,7 +39,4 @@ def test_training_and_serialization(tmp_path):
 
     restored = loaded.predict_proba(examples)
 
-    np.testing.assert_allclose(
-        original,
-        restored
-    )
+    np.testing.assert_allclose(original, restored)

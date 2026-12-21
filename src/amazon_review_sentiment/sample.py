@@ -2,26 +2,23 @@ from pathlib import Path
 
 import amazon_review_sentiment.connect as conn
 
-Path("data/samples").mkdir(
-    parents=True, exist_ok=True
-)
+Path("data/samples").mkdir(parents=True, exist_ok=True)
 
 SAMPLES_DIR = Path("data/samples")
 
+
 def save_table_parquet(name, sql):
     df = conn.query(sql)
-    df.to_parquet(
-        SAMPLES_DIR / f"{name}.parquet",
-        index=False
-    )
+    df.to_parquet(SAMPLES_DIR / f"{name}.parquet", index=False)
 
     print(f"\n{name}\n", df.head(3))
     return df
 
+
 ## Sampling 1
 test_df = save_table_parquet(
     "reviews",
-    f"""
+    """
     WITH sampled AS (
         SELECT
             review_id,
@@ -78,11 +75,11 @@ test_df = save_table_parquet(
         END AS split
 
     FROM deduplicated
-    """
+    """,
 )
 
 ## Sampling 2
-'''
+"""
     --CASE
     --    WHEN review_date < DATE '2014-01-01'
     --        THEN 'train'
@@ -90,4 +87,4 @@ test_df = save_table_parquet(
     --        THEN 'validation'
     --    ELSE 'test'
     -- END AS split
-'''
+"""
