@@ -33,3 +33,9 @@ models/
 .aws/
 .env
 *.pem
+
+# MLflow local tracking files
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/

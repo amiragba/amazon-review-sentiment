@@ -1,0 +1,71 @@
+project:
+  name: amazon-review-sentiment
+  random_seed: 42
+
+data:
+  raw_path: data/raw
+  processed_path: data/processed/reviews
+  sample_path: data/samples/reviews.parquet
+  temporal_sample_path: data/samples/reviews_temporal.parquet
+  sample_fraction: 0.01
+
+aws:
+  region: us-east-1
+  bucket: amazon-reviews-amira-2
+  raw_s3_path: s3://amazon-reviews-amira-2/tsv/
+  parquet_s3_path: s3://amazon-reviews-amira-2/parquet/
+  database: amazon_reviews_final
+  table: amazon_reviews_parquet
+
+processing:
+  memory_limit: 2GB
+  threads: 4
+  batch_size: 50000
+
+split:
+  train_end: "2014-01-01"
+  validation_end: "2015-01-01"
+  customer_hash:
+    train_fraction: 0.8
+    validation_fraction: 0.1
+    test_fraction: 0.1
+
+tfidf:
+  max_features: 100000
+  min_df: 5
+  max_df: 0.98
+  ngram_range: [1, 2]
+  sublinear_tf: true
+
+naive_bayes:
+  alpha: 0.5
+
+logistic_regression:
+  C: 1.0
+  max_iter: 500
+  class_weight: balanced
+
+lightgbm:
+  svd_components: 100
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+  class_weight: balanced
+  n_jobs: 4
+  random_state: 42
+
+online_learning:
+  n_features: 1048576
+  alpha: 0.00001
+  epochs: 3
+
+# Optional transformer model not implemented
+transformer:
+  model_name: distilbert-base-uncased
+  max_length: 256
+  batch_size: 16
+  learning_rate: 0.00002
+  epochs: 3
+
+evaluation:
+  primary_metric: macro_f1
