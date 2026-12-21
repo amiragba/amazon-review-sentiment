@@ -1,0 +1,2 @@
+test,n_customers,statistic,degrees_of_freedom,p_value,kendalls_w,significant_at_0.05
+Friedman,33848,1029.3003501850724,3,7.923212194599711e-223,0.010136496003555822,True
