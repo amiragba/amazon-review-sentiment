@@ -40,3 +40,7 @@ The complete project report is available in `STAT5293_FinalProject_Report_Gbagba
 https://www.kaggle.com/datasets/cynthiarempel/amazon-us-customer-reviews-dataset
 
 Large datasets, trained models, and local experiment tracking files are excluded from the repository.
+
+## AI Assistance
+
+Chat GPT was used to assist with code implementation, debugging, report organization, and proofreading.
